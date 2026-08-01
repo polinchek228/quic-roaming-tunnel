@@ -1,0 +1,33 @@
+[package]
+name = "quic-roaming-tunnel"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring", "log"] }
+quinn-proto = { version = "0.11", default-features = false, features = ["rustls-ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "signal", "sync"] }
+anyhow = "1"
+bytes = "1"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[[bin]]
+name = "qrt-server"
+path = "src/bin/server.rs"
+
+[[bin]]
+name = "qrt-client"
+path = "src/bin/client.rs"
+
+[[bin]]
+name = "qrt-scenario"
+path = "src/bin/scenario.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
